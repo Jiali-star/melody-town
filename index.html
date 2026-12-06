@@ -3683,14 +3683,14 @@ var MOOD_IMGS={joy:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     /* NC v45：把五种情绪匹配度可视化，方便理解判定依据 */
     var moodRows=[['joy','Joyful & Bright','#f5a623'],['calm','Calm & Soothing','#4aa8c8'],['warm','Warm & Gentle','#e08fb0'],['tense','Tense & Excited','#8f7ad6'],['sad','Low & Sad','#6b83a8']];
     var pcts=moodRows.map(function(x){return Math.round(Math.max(0,Math.min(1,r.scores[x[0]]||0))*100);});
-    var bars='<div style="margin-top:8px;display:grid;gap:4px">';
+    var bars='<div style="margin-top:8px;display:grid;gap:5px">';
     moodRows.forEach(function(x,i){
       var on=x[0]===r.key;
-      bars+='<div style="display:flex;align-items:center;gap:6px;font-size:11px;opacity:'+(on?1:.62)+'">'
-        +'<span style="width:52px;text-align:right;white-space:nowrap">'+(on?'▸ ':'')+x[1]+'</span>'
-        +'<span style="flex:1;height:9px;background:rgba(0,0,0,.07);border-radius:6px;overflow:hidden;display:inline-block">'
+      bars+='<div style="display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:8px;font-size:11px;opacity:'+(on?1:.62)+'">'
+        +'<span style="text-align:right;white-space:nowrap;overflow:visible">'+(on?'▸ ':'')+x[1]+'</span>'
+        +'<span style="height:9px;background:rgba(0,0,0,.07);border-radius:6px;overflow:hidden;display:block">'
         +'<i style="display:block;height:100%;width:'+pcts[i]+'%;background:'+x[2]+';border-radius:6px"></i></span>'
-        +'<b style="width:32px">'+pcts[i]+'%</b></div>';
+        +'<b style="text-align:left">'+pcts[i]+'%</b></div>';
     });
     bars+='</div>';
     var featTxt='Tempo '+r.bpm+' BPM · '+r.count+' notes<br>Pitch span '+r.range+' steps · Range '+r.avgP.toFixed(1)+'/12<br>Motion '+(r.trend>0.8?'rising ↗':r.trend<-0.8?'falling ↘':'steady →')+' · Density '+r.density.toFixed(2);
