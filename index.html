@@ -1007,8 +1007,8 @@ function scheduleFrom(index){
     if(m.pitch!==null&&$('#studioSound').checked){
       AudioEngine.tone({freq:pitchFreq(m.pitch),when:t0+t,dur:m.dur*spb*.9,gain:.19});any=true;
     }
+    if(m.pitch!==null){const noteStart=t;playTimers.push(setTimeout(()=>{selectedId=m.id;renderStudio();},(noteStart+.08)*1000));}
     t+=m.dur*spb;
-    if(m.pitch!==null)playTimers.push(setTimeout(()=>{selectedId=melody[i].id;renderStudio();},t*1000));
   }
   playTimers.push(setTimeout(()=>stopPlayback(),(t+.15)*1000));
   startProg(index);
