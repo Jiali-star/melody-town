@@ -3771,5 +3771,31 @@ var MOOD_IMGS={joy:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
 .topbar .topbarSub{justify-content:flex-end}
 </style>
 
+<style>
+/* ===== NC v56：第一课翻卡挑战恢复云朵背景图（背景图自带左右小人，隐藏 overlay 防止双影） ===== */
+#view-lesson1 .card:has(#quizPlay){
+  background:var(--lesson1-bg) center center/cover no-repeat!important;
+  border:none!important;
+  box-shadow:0 12px 40px rgba(31,51,83,.18)!important;
+}
+#view-lesson1 .card:has(#quizPlay)::before{
+  content:"";position:absolute;z-index:1;display:block!important;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  width:58%;height:100%;
+  background:radial-gradient(ellipse at center,
+    rgba(255,255,255,.58) 0%,
+    rgba(255,255,255,.44) 48%,
+    rgba(255,255,255,0) 78%);
+  pointer-events:none;
+}
+#view-lesson1 .quizCast{display:none!important}
+@media(max-width:760px){
+  #view-lesson1 .card:has(#quizPlay)::before{
+    width:100%;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.62));
+  }
+}
+</style>
+
 </body>
 </html>
